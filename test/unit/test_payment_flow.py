@@ -254,7 +254,8 @@ def test_gateway_registration_failure_fails_order(client, db, picture, gateway):
     settings_store.set_bool(db, "payments_enabled", True)
     gateway["script"].append({"json": {"errorCode": "101", "errorMessage": "Неверная учётка"}})
     r = client.post("/api/orders", json=_order_payload(picture.id, 1000))
-    assert r.status_code == 502
+    assert r.status_code == 422
+    assert "Платёжный шлюз отклонил запрос" in r.json()["detail"]
     db.refresh(picture)
     assert picture.status == "available" and picture.order_id is None
 

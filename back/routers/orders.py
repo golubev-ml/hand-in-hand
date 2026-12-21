@@ -95,6 +95,13 @@ def create_order(data: PictureOrderCreate, response: Response, db: Session = Dep
                        url="/api/orders", request=f"total={total}, method={data.payment_method}",
                        response=str(exc)[:2000]))
             db.commit()
+            # Бизнес-ошибка с errorCode пришла от работающего шлюза. Возвращаем 4xx,
+            # чтобы reverse proxy не заменил полезный JSON своей HTML-страницей 502.
+            if exc.code:
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"Платёжный шлюз отклонил запрос: {exc}",
+                ) from exc
             raise HTTPException(status_code=502, detail=f"Платёжный шлюз недоступен: {exc}") from exc
 
         order.sber_order_id = str(payment["order_id"] or "")[:64] or None
