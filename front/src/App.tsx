@@ -175,11 +175,11 @@ function ymGoal(name: string, params?: Record<string, string | number>) {
 }
 
 const FOOTER_INFO: Record<string, string[]> = {
-  'О нас': ['Фонд «Искусство чтобы жить» основан в 2012 году группой педагогов и художников. Мы помогаем детям из малообеспеченных семей, сиротам и детям с особенностями развития находить себя через творчество.', 'Раздел наполняется командой фонда.'],
-  'Наши проекты': ['Студии рисунка в восьми городах России, бесплатные материалы и занятия для всех детей.', 'Раздел наполняется командой фонда.'],
-  'Отчёты': ['Здесь будут публиковаться годовые отчёты фонда: финансы, программы, результаты.', 'Раздел наполняется командой фонда.'],
+  'О нас': ['Благотворительная организация «Рука об руку» работает с 2024 года. Проект «Искусство чтобы жить» помогает детям раскрывать себя через творчество.', 'Раздел наполняется командой организации.'],
+  'Наши проекты': ['Студии рисунка в восьми городах России, бесплатные материалы и занятия для всех детей.', 'Раздел наполняется командой организации.'],
+  'Отчёты': ['Здесь будут публиковаться годовые отчёты организации: финансы, программы, результаты.', 'Раздел наполняется командой организации.'],
   'Реквизиты': [
-    'Автономная некоммерческая организация поддержки благополучия детей «Рука об руку» (АНО БП «Рука об руками»).',
+    'Автономная некоммерческая организация поддержки благополучия детей «Рука об руку» (АНО БП «Рука об руку»).',
     'Руководитель: Алина Ахмадеева.',
     'ОГРН: 1251600032870 (от 13 августа 2025 г.).',
     'Дата регистрации: 13.08.2025.',
@@ -188,15 +188,15 @@ const FOOTER_INFO: Record<string, string[]> = {
     'Телефон: +7 (987) 007-22-52.',
     'E-mail: rukaobruku.fond@gmail.com.',
   ],
-  'Партнёры': ['Мы сотрудничаем с галереями, школами искусства и компаниями, которые поддерживают детское творчество.', 'Раздел наполняется командой фонда.'],
-  'Все работы': ['Полная галерея работ наших студий: живопись, рисунки и цифровое искусство.', 'Раздел наполняется командой фонда.'],
-  'Живопись': ['Подборка живописных работ студентов.', 'Раздел наполняется командой фонда.'],
-  'Рисунки': ['Подборка графических работ студентов.', 'Раздел наполняется командой фонда.'],
-  'Цифровое искусство': ['Подборка работ, созданных в цифровых техниках.', 'Раздел наполняется командой фонда.'],
-  'Пожертвовать': ['Ваше пожертвование идёт на материалы, занятия и выставки для детей. 30% с каждой продажи также возвращается в фонд.', 'Раздел наполняется командой фонда.'],
-  'Купить работу': ['Покупая работу, вы поддерживаете ребёнка-автора и фонд. Оформление заказа занимает пару минут.', 'Раздел наполняется командой фонда.'],
-  'Стать волонтёром': ['Мы ищем волонтёров для занятий, выставок и организации мероприятий.', 'Раздел наполняется командой фонда.'],
-  'Корпоративное партнёрство': ['Программы для компаний: благотворительные выставки, закупка работ, волонтёрские дни.', 'Раздел наполняется командой фонда.'],
+  'Партнёры': ['Мы сотрудничаем с галереями, школами искусства и компаниями, которые поддерживают детское творчество.', 'Раздел наполняется командой организации.'],
+  'Все работы': ['Полная галерея работ наших студий: живопись, рисунки и цифровое искусство.', 'Раздел наполняется командой организации.'],
+  'Живопись': ['Подборка живописных работ студентов.', 'Раздел наполняется командой организации.'],
+  'Рисунки': ['Подборка графических работ студентов.', 'Раздел наполняется командой организации.'],
+  'Цифровое искусство': ['Подборка работ, созданных в цифровых техниках.', 'Раздел наполняется командой организации.'],
+  'Пожертвовать': ['Ваше пожертвование идёт на материалы, занятия и выставки для детей. 30% с каждой продажи также направляются на благотворительные программы.', 'Раздел наполняется командой организации.'],
+  'Купить работу': ['Покупая работу, вы поддерживаете ребёнка-автора и благотворительные программы организации. Оформление заказа занимает пару минут.', 'Раздел наполняется командой организации.'],
+  'Стать волонтёром': ['Мы ищем волонтёров для занятий, выставок и организации мероприятий.', 'Раздел наполняется командой организации.'],
+  'Корпоративное партнёрство': ['Программы для компаний: благотворительные выставки, закупка работ, волонтёрские дни.', 'Раздел наполняется командой организации.'],
 }
 
 const CATEGORY_LABELS: Record<FilterCategory, string> = {
@@ -306,7 +306,7 @@ function ArtworkCard({
         </p>
         <div className="flex items-center justify-between">
           <span className="text-[#4A7C59] font-bold text-lg">от {fmt(artwork.minPrice || 500)}</span>
-          <span className="text-xs text-[#A89070]">30% — фонду</span>
+          <span className="text-xs text-[#A89070]">30% — на помощь детям</span>
         </div>
       </div>
     </div>
@@ -419,7 +419,7 @@ function ArtworkModal({
             </div>
 
             <div className="bg-[#FBF0EC] rounded-xl p-3 mb-6 text-sm text-[#A05A3F]">
-              🎨 <strong>30% от продажи</strong> идёт напрямую в фонд на поддержку юных художников
+              🎨 <strong>30% от продажи</strong> идёт на благотворительные программы для детей
             </div>
 
             <div className="mt-auto">
@@ -543,7 +543,7 @@ function CartSidebar({
                 <span className="font-bold text-xl text-[#2C2416]">{fmt(total)}</span>
               </div>
               <div className="bg-[#E8F2EB] rounded-xl p-3 mb-4 text-xs text-[#4A7C59]">
-                🎨 {fmt(Math.round(total * 0.3))} из вашего заказа поддержат юных художников фонда
+                🎨 {fmt(Math.round(total * 0.3))} из вашего заказа поддержат юных художников
               </div>
               <button
                 onClick={onCheckout}
@@ -654,7 +654,7 @@ function CheckoutModal({
         ymGoal('pay_success')
         setStep('success')
       } else if (response.status === 402 || data.payment_status === 'failed') {
-        setOrderError('Платёж отклонён. Попробуйте другой способ оплаты или свяжитесь с фондом.')
+        setOrderError('Платёж отклонён. Попробуйте другой способ оплаты или свяжитесь с организацией.')
         setStep('payment')
       } else {
         setOrderError(data.detail || 'Произошла ошибка при создании заказа')
@@ -686,7 +686,7 @@ function CheckoutModal({
               Покупая работы наших детей, вы помогаете им расти, верить в себя и видеть мир прекрасным. Это важнее, чем кажется.
             </p>
             <div className="bg-[#E8F2EB] rounded-2xl p-4 mb-6 text-sm text-[#4A7C59]">
-              🌱 <strong>{fmt(Math.round(total * 0.3))}</strong> из вашего заказа поступят в фонд «Искусство чтобы жить»
+              🌱 <strong>{fmt(Math.round(total * 0.3))}</strong> из вашего заказа направятся на благотворительные программы организации «Рука об руку»
             </div>
             <button
               onClick={() => onClose(true)}
@@ -810,7 +810,7 @@ function CheckoutModal({
                   ))}
                 </div>
                 <div className="bg-[#FBF0EC] rounded-xl p-3 mb-6 text-xs text-[#A05A3F]">
-                  🎨 Ваша покупка поддерживает юных художников — <strong>{fmt(Math.round(total * 0.3))}</strong> направится в фонд
+                  🎨 Ваша покупка поддерживает юных художников — <strong>{fmt(Math.round(total * 0.3))}</strong> направится на благотворительные программы
                 </div>
                 <div className="flex gap-3">
                   <button
@@ -860,7 +860,7 @@ function DonationSection() {
       <div className="max-w-3xl mx-auto text-center">
         <span className="text-[#D4A853] text-sm font-bold uppercase tracking-widest">Сделать доброе дело</span>
         <h2 className="font-serif text-4xl md:text-5xl text-white mt-3 mb-4">
-          Поддержите фонд напрямую
+          Поддержите организацию напрямую
         </h2>
         <p className="text-[#C8B89A] text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
           Ваше пожертвование помогает детям получить художественные материалы, участвовать в выставках и верить в своё творчество. Даже небольшая сумма имеет значение.
@@ -959,7 +959,7 @@ function ContactSection() {
         <div className="grid md:grid-cols-2 gap-12">
           <div>
             <p className="text-[#6B5B42] leading-relaxed mb-8">
-              Если вы хотите стать партнёром фонда, предложить сотрудничество, помочь с организацией выставки или просто поговорить — пишите нам. Мы отвечаем в течение одного рабочего дня.
+              Если вы хотите стать партнёром организации, предложить сотрудничество, помочь с организацией выставки или просто поговорить — пишите нам. Мы отвечаем в течение одного рабочего дня.
             </p>
             <div className="space-y-4">
               {[
@@ -1088,11 +1088,11 @@ function CrossLinkPlate() {
       <span className="flex min-w-0 flex-1 flex-col">
         <strong className="font-serif text-lg font-normal leading-tight text-[#2268b1]">Искусство, которое лечит</strong>
         <span className="text-[13px] leading-snug text-[#6B5B42]">
-          История фонда «Рука об руку», программы и отчёты&nbsp;— на основной странице
+          История организации «Рука об руку», программы и отчёты&nbsp;— на основной странице
         </span>
       </span>
       <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#4A7C59] px-4 py-2 text-sm font-semibold text-white transition-colors group-hover:bg-[#3D6649]">
-        На сайт фонда <span aria-hidden="true">→</span>
+        На сайт организации <span aria-hidden="true">→</span>
       </span>
     </a>
   )
@@ -1224,7 +1224,7 @@ function PaymentResultPage({ result, onReturnHome }: { result: PaymentResult; on
 
           {result === 'unknown' && (
             <div className="mt-7 rounded-2xl bg-[#F8F3EA] px-5 py-4 text-left text-sm leading-relaxed text-[#5B4A32]">
-              <p className="font-semibold text-[#2C2416]">Связаться с фондом</p>
+              <p className="font-semibold text-[#2C2416]">Связаться с организацией</p>
               <a href="mailto:rukaobruku.fond@gmail.com" className="mt-1 block underline decoration-[#CBAF7A] underline-offset-4 hover:text-[#A67C35]">rukaobruku.fond@gmail.com</a>
               <a href="tel:+79870072252" className="mt-1 block underline decoration-[#CBAF7A] underline-offset-4 hover:text-[#A67C35]">+7 (987) 007-22-52</a>
             </div>
@@ -1396,7 +1396,7 @@ export default function App() {
 
           <div className="hidden md:flex items-center gap-6">
             {[
-              { label: 'О фонде', id: 'about' },
+              { label: 'Об организации', id: 'about' },
               { label: 'Галерея', id: 'gallery' },
               { label: 'Поддержать', id: 'donate' },
               { label: 'Контакты', id: 'contact' },
@@ -1436,9 +1436,9 @@ export default function App() {
         {mobileMenuOpen && (
           <div className="md:hidden bg-[#FFFCF7] border-t border-[#E8DCC8] px-4 py-4 space-y-1">
             {[
-              { label: 'О фонде', id: 'about' },
+              { label: 'Об организации', id: 'about' },
               { label: 'Галерея', id: 'gallery' },
-              { label: 'Поддержать фонд', id: 'donate' },
+              { label: 'Поддержать организацию', id: 'donate' },
               { label: 'Контакты', id: 'contact' },
             ].map(nav => (
               <button
@@ -1468,7 +1468,7 @@ export default function App() {
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-32 pt-40">
           <div className="max-w-2xl">
             <span className="inline-block bg-[#D4A853]/20 border border-[#D4A853]/40 text-[#D4A853] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
-              Благотворительный фонд
+              Благотворительная организация
             </span>
             <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl text-white leading-tight mb-6">
               Каждый рисунок —<br />
@@ -1488,17 +1488,17 @@ export default function App() {
                 onClick={() => scrollTo('donate')}
                 className="bg-[#4A7C59] text-white px-7 py-4 rounded-2xl font-bold text-base hover:bg-[#3D6649] transition-all hover:scale-105"
               >
-                Поддержать фонд
+                Поддержать организацию
               </button>
               <button
                 onClick={() => scrollTo('about')}
                 className="border border-white/40 text-white px-7 py-4 rounded-2xl font-semibold text-base hover:bg-white/10 transition-all"
               >
-                О фонде
+                Об организации
               </button>
             </div>
 
-            {/* Плашка перехода на лендинг фонда (адрес — из env, не хардкод) */}
+            {/* Плашка перехода на сайт организации (адрес — из env, не хардкод) */}
             <CrossLinkPlate />
           </div>
         </div>
@@ -1516,7 +1516,7 @@ export default function App() {
           {[
             { num: '847', label: 'детей в программе' },
             { num: '2 340', label: 'работ в галерее' },
-            { num: '12', label: 'лет работаем' },
+            { num: '2024', label: 'год основания' },
             { num: '4.2 млн ₽', label: 'собрано за год' },
           ].map((s, i) => (
             <div key={s.label} className={`text-center ${i > 0 ? 'pl-6' : ''}`}>
@@ -1539,8 +1539,8 @@ export default function App() {
               />
             </div>
             <div className="absolute -bottom-6 -right-6 bg-[#D4A853] text-[#2C2416] rounded-2xl p-5 shadow-lg">
-              <div className="font-serif text-3xl">2012</div>
-              <div className="text-xs font-bold mt-0.5">основан фонд</div>
+              <div className="font-serif text-3xl">2024</div>
+              <div className="text-xs font-bold mt-0.5">основана организация</div>
             </div>
             <div className="absolute -top-4 -left-4 bg-[#E8F2EB] border border-[#7AAD87] rounded-2xl p-4">
               <div className="text-2xl mb-1">🎨</div>
@@ -1548,21 +1548,21 @@ export default function App() {
             </div>
           </div>
           <div>
-            <span className="text-[#4A7C59] text-sm font-bold uppercase tracking-widest">О фонде</span>
+            <span className="text-[#4A7C59] text-sm font-bold uppercase tracking-widest">Об организации</span>
             <h2 className="font-serif text-4xl md:text-5xl text-[#2C2416] mt-3 mb-6 leading-tight">
               Мы верим, что каждый ребёнок — художник
             </h2>
             <p className="text-[#6B5B42] leading-relaxed mb-5 text-lg">
-              Фонд «Искусство чтобы жить» основан в 2012 году группой педагогов и художников. Мы работаем с детьми из малообеспеченных семей, сиротами и детьми с особенностями развития — и помогаем им найти себя через искусство.
+              Благотворительная организация «Рука об руку» основана в 2024 году. Проект «Искусство чтобы жить» помогает детям раскрывать творческий потенциал и находить опору через искусство.
             </p>
             <p className="text-[#6B5B42] leading-relaxed mb-8">
-              Наши студии работают в восьми городах России. Каждый ребёнок получает бесплатные материалы, занятия и возможность показать свои работы на выставке или продать их через нашу галерею. Вырученные средства идут обратно в фонд — и помогают следующему ребёнку.
+              Наши студии работают в восьми городах России. Каждый ребёнок получает бесплатные материалы, занятия и возможность показать свои работы на выставке или продать их через нашу галерею. Часть вырученных средств направляется на благотворительные программы и помогает другим детям.
             </p>
             <div className="grid grid-cols-3 gap-4">
               {[
                 { icon: '🏫', label: '8 городов', sub: 'работы студий' },
                 { icon: '📚', label: 'Бесплатно', sub: 'для всех детей' },
-                { icon: '🌱', label: '30% с продаж', sub: 'возвращается в фонд' },
+                { icon: '🌱', label: '30% с продаж', sub: 'на помощь детям' },
               ].map(v => (
                 <div key={v.label} className="bg-[#F5EFE3] rounded-2xl p-4 text-center">
                   <div className="text-2xl mb-1">{v.icon}</div>
@@ -1658,11 +1658,11 @@ export default function App() {
                 <span className="font-serif text-white text-lg">Искусство чтобы жить</span>
               </div>
               <p className="text-[#A89070] text-sm leading-relaxed">
-                Благотворительный фонд поддержки детского творчества. Работаем с 2012 года.
+                Благотворительная организация «Рука об руку». Помогаем детям и семьям с 2024 года.
               </p>
             </div>
             <div>
-              <h4 className="font-semibold text-white mb-4 text-sm">Фонд</h4>
+              <h4 className="font-semibold text-white mb-4 text-sm">Организация</h4>
               <ul className="space-y-2">
                 {['О нас', 'Наши проекты', 'Отчёты', 'Реквизиты', 'Партнёры'].map(l => (
                   <li key={l}><button onClick={() => setFooterInfo(l)} className="text-[#A89070] text-sm hover:text-white cursor-pointer transition-colors text-left">{l}</button></li>
@@ -1707,7 +1707,7 @@ export default function App() {
               <h3 className="font-serif text-2xl text-[#2C2416]">{footerInfo}</h3>
               <button onClick={() => setFooterInfo(null)} className="text-[#6B5B42] hover:text-[#2C2416] text-2xl leading-none" aria-label="Закрыть">×</button>
             </div>
-            {(FOOTER_INFO[footerInfo] || ['Раздел наполняется командой фонда.']).map((par, i) => (
+            {(FOOTER_INFO[footerInfo] || ['Раздел наполняется командой организации.']).map((par, i) => (
               <p key={i} className="text-[#6B5B42] leading-relaxed mb-4">{par}</p>
             ))}
           </div>

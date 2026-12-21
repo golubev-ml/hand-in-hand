@@ -1,6 +1,6 @@
 # Фронтенд («Краски детства»)
 
-React + TypeScript + Vite + Tailwind. Сайт благотворительного фонда.
+React + TypeScript + Vite + Tailwind. Сайт благотворительной организации.
 
 ## Структура
 

@@ -87,7 +87,7 @@ def create_order(data: PictureOrderCreate, response: Response, db: Session = Dep
                 amount_rub=total,
                 method=data.payment_method,
                 db=db,
-                description="Оплата рисунков — фонд «Рука об руку»",
+                description="Оплата рисунков - организация Рука об руку",
             )
         except sber.SberError as exc:
             orders_flow.release_reservation(db, order, status="failed")

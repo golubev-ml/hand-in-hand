@@ -83,7 +83,7 @@ def build_order_html(name: str, items: list[dict], total: float) -> str:
 
     <div style="background:#E8F2EB;border-radius:12px;padding:14px;
                 font-size:14px;color:#4A7C59;margin-bottom:20px;">
-      🌱 <b>30%</b> от суммы заказа поступят в фонд. Спасибо за ваше
+      🌱 <b>30%</b> от суммы заказа направятся на благотворительные программы. Спасибо за ваше
       пожертвование юным художникам!
     </div>
 

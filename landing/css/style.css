@@ -239,17 +239,12 @@ h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:6px;height:1
 .fleg small{display:block;color:var(--ink-soft);font-size:13.5px;margin-top:1px}
 
 /* ---------- Contacts & Footer ---------- */
-.con-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
-.con-cta{min-width:0}
+.con-wrap{display:block}
+.con-cta{min-width:0;max-width:760px}
 .con-cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,44px);margin:14px 0 18px}
 .con-phone{font-family:var(--serif);font-size:clamp(28px,3.4vw,42px);color:var(--terra);text-decoration:none;display:inline-block;position:relative;}
 .con-phone::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:10px;background:var(--terra-soft);opacity:.4;z-index:-1;border-radius:6px;transform:rotate(-1deg);}
 .con-mail{margin-top:14px;color:var(--ink-soft);font-size:15px;overflow-wrap:anywhere}
-.con-cards{display:flex;flex-direction:column;gap:16px;min-width:0}
-.con-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;display:flex;gap:16px;align-items:flex-start}
-.con-ic{width:46px;height:46px;flex:none;border-radius:14px;background:var(--cream-2);color:var(--terra);display:flex;align-items:center;justify-content:center}
-.con-card strong{display:block;margin-bottom:5px}
-.con-card p{color:var(--ink-soft);font-size:14px;line-height:1.6}
 .ftr{background:var(--dark);color:#fff;padding:70px 0 0;font-size:14px}
 .ftr-grid{display:grid;grid-template-columns:1.2fr 1fr .8fr 1fr;gap:40px;padding-bottom:50px}
 .ftr-brand{min-width:0}
