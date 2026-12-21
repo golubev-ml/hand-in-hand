@@ -107,7 +107,7 @@ def test_method_attributes(method):
     elif method == "sberpay":
         assert "sberbankOnlineAttributes" in attrs["jsonParams"]      # обязателен по ТЗ
     elif method == "sbp":
-        assert "sbpAttributes" in attrs["jsonParams"]
+        assert attrs["jsonParams"] == {"qrType": "DYNAMIC_QR_SBP", "sbp.scenario": "C2B"}
     elif method == "mirpay":
         assert "mirPayAttributes" in attrs["jsonParams"]
     else:

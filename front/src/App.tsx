@@ -626,7 +626,17 @@ function CheckoutModal({
         }),
       })
 
-      const data = await response.json()
+      const responseText = await response.text()
+      let data: Record<string, any> = {}
+      try {
+        data = responseText ? JSON.parse(responseText) : {}
+      } catch {
+        data = {
+          detail: response.ok
+            ? 'Сервер вернул некорректный ответ'
+            : `Ошибка сервера при создании платежа (${response.status})`,
+        }
+      }
 
       // Заказ создан сервером — это и есть «начало оплаты» (та же цель, что на лендинге)
       if (response.ok && data.order_id) {
@@ -651,7 +661,7 @@ function CheckoutModal({
         setStep('payment')
       }
     } catch (error) {
-      setOrderError('Ошибка подключения. Пожалуйста, проверьте интернет и попробуйте снова.')
+      setOrderError('Не удалось связаться с сайтом. Проверьте интернет и попробуйте снова.')
       setStep('payment')
       console.error('Order error:', error)
     } finally {

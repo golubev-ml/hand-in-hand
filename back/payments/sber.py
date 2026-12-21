@@ -25,6 +25,7 @@ import os
 import re
 import ssl
 import time
+import uuid
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -75,7 +76,8 @@ METHODS = ("card", "sbp", "sberpay", "mirpay")
 # jsonParams.sberbankOnlineAttributes ОБЯЗАТЕЛЕН по требованиям шлюза.
 DEFAULT_METHOD_ATTRS = {
     "card": {},
-    "sbp": {"jsonParams": {"sbpAttributes": {"sbp.enabled": "true"}}},
+    # Актуальный e-commerce API ждёт параметры СБП непосредственно в jsonParams.
+    "sbp": {"jsonParams": {"qrType": "DYNAMIC_QR_SBP", "sbp.scenario": "C2B"}},
     "mirpay": {"jsonParams": {"mirPayAttributes": {"mirpay.enabled": "true"}}},
     "sberpay": {"jsonParams": {"sberbankOnlineAttributes": {"sberpay.enabled": "true"}}},
 }
@@ -136,9 +138,11 @@ def describe(db=None, creds=None) -> str:
 
 
 # Признаки того, что шлюз ругается именно на учётные данные (а не на несуществующий заказ).
-AUTH_HINTS = ("парол", "password", "аутент", "не авториз", "unauthoriz", "access denied",
-              "incorrect", "invalid user", "неверн", "forbidden")
+AUTH_HINTS = ("парол", "password", "аутент", "не авториз", "unauthoriz",
+              "incorrect", "invalid user", "неверн")
 AUTH_ERROR_CODES = {"FAIL_PASSWORD"}
+ACCESS_HINTS = ("доступ запрещ", "access denied", "forbidden")
+ORDER_NOT_FOUND_HINTS = ("заказ не найден", "заказ с таким номером не найден", "order not found")
 
 
 def is_auth_error(code="", message="") -> bool:
@@ -148,12 +152,17 @@ def is_auth_error(code="", message="") -> bool:
     return normalized_code in AUTH_ERROR_CODES or any(h in normalized_message for h in AUTH_HINTS)
 
 
+def has_hint(message="", hints=()) -> bool:
+    normalized_message = str(message or "").lower()
+    return any(h in normalized_message for h in hints)
+
+
 def diagnose(db=None) -> dict:
     """Проверка доступа к шлюзу БЕЗ создания платежа.
 
-    Дёргаем getOrderStatus.do с заведомо несуществующим номером: при верной учётке
-    шлюз отвечает бизнес-ошибкой «заказ не найден», при неверной — ошибкой
-    аутентификации. Так можно отличить «сертификат», «сеть» и «пароль не подходит».
+    Дёргаем актуальный getOrderStatusExtended.do через POST JSON с заведомо
+    несуществующим UUID. Доступ подтверждаем только явным «заказ не найден» или
+    успешным ответом; произвольная системная ошибка больше не считается успехом.
     """
     creds = credentials(db)
     info = {
@@ -165,15 +174,15 @@ def diagnose(db=None) -> dict:
         info.update(kind="no_credentials", detail="userName или password не заданы ни в БД, ни в env")
         return info
 
-    probe = f"HIH-DIAGNOSTIC-{int(time.time())}"
+    probe = str(uuid.uuid4())
     try:
-        data = call("getOrderStatus.do", {"orderNumber": probe},
-                    db=db, http_method="GET", no_retry=True)
+        data = call("getOrderStatusExtended.do", {"orderId": probe}, db=db, no_retry=True)
     except SberError as exc:
         text = str(exc).lower()
         info["detail"] = str(exc)[:500]
         info["kind"] = ("tls" if exc.tls
                         else "auth" if any(h in text for h in AUTH_HINTS)
+                        else "access" if any(h in text for h in ACCESS_HINTS)
                         else "transport")
         return info
 
@@ -188,9 +197,15 @@ def diagnose(db=None) -> dict:
         info["kind"] = "auth"
         info["detail"] += " — шлюз отклонил userName или пароль этого контура"
         info["help_url"] = PASSWORD_RESET_HELP_URL
-    else:
+    elif has_hint(message, ACCESS_HINTS):
+        info["kind"] = "access"
+        info["detail"] += " — шлюз запретил операцию; проверьте активацию и права боевого API-логина"
+    elif has_hint(message, ORDER_NOT_FOUND_HINTS):
         info.update(ok=True, kind="answered",
-                    detail=info["detail"] + " — шлюз отвечает и пускает по учётке (ошибка по существу запроса)")
+                    detail=info["detail"] + " — учётные данные приняты, служебный заказ ожидаемо не найден")
+    else:
+        info.update(kind="gateway_error",
+                    detail=info["detail"] + " — ответ шлюза не подтверждает доступ по учётной записи")
     return info
 
 

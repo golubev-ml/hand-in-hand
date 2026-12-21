@@ -707,8 +707,8 @@ def settings_page(request: Request, login: str = Depends(current_admin), db: Ses
     </form>
     <form method="post" action="/admin/settings/diagnose" style="margin-top:4px">
     <button type="submit" style="background:#334155">Проверить доступ к шлюзу</button>
-    <span style="color:#6b7280;font-size:12px"> — GET getOrderStatus.do с служебным номером: платёж не создаётся,
-    пароль в выводе не показывается</span>
+    <span style="color:#6b7280;font-size:12px"> — POST getOrderStatusExtended.do со служебным UUID: платёж не создаётся,
+    доступ подтверждается только явным ответом «заказ не найден», пароль в выводе не показывается</span>
     </form>
     </div>
     <div class="card" style="color:#6b7280;font-size:13px">

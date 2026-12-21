@@ -173,6 +173,32 @@ class TestDiagnose:
         report = sber.diagnose(None)
         assert report["ok"] is True and report["kind"] == "answered"
 
+    def test_uses_current_post_json_status_endpoint(self, env):
+        captured = {}
+
+        def handler(request):
+            captured["method"] = request.method
+            captured["url"] = str(request.url)
+            captured["body"] = request.read().decode()
+            return httpx.Response(200, json={"errorCode": "105", "errorMessage": "Заказ не найден"})
+
+        sber._transport = httpx.MockTransport(handler)
+        report = sber.diagnose(None)
+        assert report["ok"] is True
+        assert captured["method"] == "POST"
+        assert captured["url"].endswith("/getOrderStatusExtended.do")
+        assert '"orderId"' in captured["body"]
+
+    def test_access_denied_is_not_reported_as_success(self, env):
+        self._with({"errorCode": "5", "errorMessage": "Доступ запрещен"})
+        report = sber.diagnose(None)
+        assert report["ok"] is False and report["kind"] == "access"
+
+    def test_system_error_is_not_reported_as_success(self, env):
+        self._with({"errorCode": "7", "errorMessage": "System error"})
+        report = sber.diagnose(None)
+        assert report["ok"] is False and report["kind"] == "gateway_error"
+
     def test_tls_problem_is_separated_from_auth(self, env):
         def boom(_request):
             err = httpx.ConnectError("failed to verify certificate")
